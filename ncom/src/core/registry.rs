@@ -5,4 +5,6 @@ pub struct ModuleRegistry {
     pub create: fn() -> Box<dyn Module>
 }
 
-inventory::collect!(ModuleRegistry);
+inventory::collect!(
+    ModuleRegistry
+);

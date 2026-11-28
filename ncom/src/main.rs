@@ -1,7 +1,6 @@
-use std::collections::HashMap;
+use crate::core::{registry::ModuleRegistry, traits::Module};
 
-use crate::core::{core::ExecuteContext, registry::ModuleRegistry, traits::Module};
-
+use std::time::Instant;
 
 pub mod core;
 pub mod modules;
@@ -9,45 +8,44 @@ pub mod config;
 pub mod tampers;
 pub mod utils;
 
-fn load_modules(map: &mut HashMap<&'static str, Box<dyn Module>>) {
-    for module in inventory::iter::<ModuleRegistry>() {
-        let m: Box<dyn Module> = (module.create)();
-        map.insert(module.name, m);
+
+fn load_module(module: &str) -> Result<Box<dyn Module>, ()> {
+    for reg_module in inventory::iter::<ModuleRegistry> {
+        if reg_module.name == module {
+            return Ok((reg_module.create)());
+        }
     }
+    Err(())
 }
+
+fn help() {
+    println!("Usage: ncomm <module> [args]")
+}
+
 
 #[tokio::main]
 async fn main() {
     let args: Vec<String> = std::env::args().collect();
-
-    let mut meta: HashMap<&str, &str> = HashMap::new(); // Em testes por enquanto, em breve isso virá dos argumentos
-    meta.insert("max_workers", "10000");
-
-    let context: ExecuteContext = ExecuteContext { target: "127.0.0.1", meta: meta };
-
-    match args.get(1) {
-        Some(m) => {
-            if m == "mods" {
-                println!("[ + ] All modules:");
-                return;
-            }
-
-            let mut modules: HashMap<&'static str, Box<dyn Module>> = HashMap::new();
-            load_modules(&mut modules);
-
-            let selected_module: Option<&Box<dyn Module>> = modules.get(m.as_str());
-
-            if let Some(m) = selected_module {
-                if let Err(e) = m.run(context).await {
-                    println!("{}", e)
-                }
-                return;
-            }
-            println!("[ ERR ] Module not found");
-            
-        },
-        None => {
-            println!("You need to select a module!")
-        }
+    if args.len() < 2 {
+        return help();
     }
+
+    match load_module(&args[1]) {
+        Ok(mut module) => {
+            module.set_args(&args[1..]);
+            println!("INFO: Running {} module", module.name());
+
+            let start: Instant = Instant::now();
+            
+            if let Err(e) = module.run().await {
+                println!("ERR: {}", e);
+            }
+
+            let time: std::time::Duration = start.elapsed();
+
+            println!("End of execution -> elapsed :: {:6}", time.as_secs_f64());
+        },
+        Err(_) => println!("Err: Module not found")
+    }
+
 }

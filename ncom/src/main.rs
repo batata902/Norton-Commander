@@ -32,7 +32,7 @@ async fn main() {
 
     match load_module(&args[1]) {
         Ok(mut module) => {
-            module.set_args(&args[1..]);
+            module.parse_args(&args[1..]).await;
             println!("INFO: Running {} module", module.name());
 
             let start: Instant = Instant::now();

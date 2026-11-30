@@ -5,4 +5,6 @@ Module Structure:
     fn create_modname -> Box<dyn >
 */
 
-pub mod modules;
+pub mod pscanner;
+pub mod macros;
+pub mod httpfuzzer;

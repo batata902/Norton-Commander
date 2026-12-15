@@ -1,4 +1,5 @@
-use crate::{modules::traits::{Module, ModuleRegistry}, register};
+use crate::modules::traits::{Module, ModuleRegistry};
+use crate::register;
 
 /*
 Module placement:

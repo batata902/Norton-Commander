@@ -1,17 +1,17 @@
 # Criando um módulo
 
-Este guia explica como adicionar um módulo ao `ncom` usando a estrutura de
+Este guia explica como adicionar um módulo ao `Norton Commander` usando a estrutura de
 `src/modules/example.rs`.
 
 ## 1. Escolha onde colocar o módulo
 
-Os módulos ficam em `ncom/src/modules/`. Um módulo simples pode ser um arquivo
+Os módulos ficam em `src/modules/`. Um módulo simples pode ser um arquivo
 Rust, como `meu_modulo.rs`. Se precisar de vários arquivos, crie um diretório
 com um `mod.rs` e os arquivos auxiliares.
 
 ## 2. Declare o módulo
 
-Adicione o módulo a `ncom/src/modules/mod.rs`. Para um arquivo
+Adicione o módulo a `src/modules/mod.rs`. Para um arquivo
 `meu_modulo.rs`, inclua:
 
 ```rust
@@ -60,7 +60,7 @@ impl Module for MeuModulo {
 ```
 
 `init` recebe os argumentos fornecidos pelo chamador. No fluxo atual do
-`ncom`, a fatia inclui o nome selecionado do módulo como primeiro elemento,
+`Norton Commander`, a fatia inclui o nome selecionado do módulo como primeiro elemento,
 seguido dos argumentos da linha de comando. `run` retorna `Ok(())` quando a
 execução termina com sucesso ou `Err(mensagem)` quando precisa informar uma
 falha.
@@ -79,16 +79,16 @@ com esse registro, o módulo é selecionado com `meu_modulo`.
 
 ## 5. Compile e execute
 
-Na pasta `ncom`, compile o projeto:
+Compile o projeto:
 
-```powershell
+```sh
 cargo check
 ```
 
 Depois de compilar, execute o programa passando o nome registrado e, se
 necessário, os argumentos do módulo:
 
-```powershell
+```sh
 cargo run -- meu_modulo [argumentos]
 ```
 

@@ -4,7 +4,6 @@ use std::time::Instant;
 
 pub mod core;
 pub mod modules;
-pub mod config;
 pub mod tampers;
 pub mod utils;
 

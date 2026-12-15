@@ -1,4 +1,4 @@
-use crate::core::{registry::ModuleRegistry, traits::Module};
+use crate::modules::traits::{Module, ModuleRegistry};
 
 use std::time::Instant;
 
@@ -32,8 +32,8 @@ async fn main() {
 
     match load_module(&args[1]) {
         Ok(mut module) => {
-            module.parse_args(&args[1..]).await;
-            println!("INFO: Running {} module", module.name());
+            module.init(&args[1..]).await;
+            println!("INFO: Running {} module", &args[1]);
 
             let start: Instant = Instant::now();
             
@@ -43,7 +43,7 @@ async fn main() {
 
             let time: std::time::Duration = start.elapsed();
 
-            println!("End of execution -> elapsed :: {:6}", time.as_secs_f64());
+            println!("End of module -> elapsed :: {:6}", time.as_secs_f64());
         },
         Err(_) => println!("Err: Module not found")
     }

@@ -21,15 +21,16 @@ async fn parse_header(k: &str, v: &str) -> Result<(HeaderName, HeaderValue), Box
 
 async fn parse_headers(headers: &Vec<String>) -> HeaderMap {
     let mut _headers: HeaderMap = HeaderMap::new();
+
     for header in headers {
         if let Some((k, v)) = header.split_once(":") {
+
             match parse_header(k, v).await {
                 Ok((name, value)) => {
                     _headers.append(name, value);
                 },
                 Err(_) => continue
             }
-
         }
     }
     _headers

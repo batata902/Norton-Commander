@@ -1,5 +1,4 @@
-use crate::core::registry::ModuleRegistry;
-use crate::core::traits::Module;
+use crate::modules::traits::{Module, ModuleRegistry};
 use crate::register;
 
 use tokio::fs::{File, OpenOptions};
@@ -52,15 +51,15 @@ impl PortScanner {
 
 #[async_trait::async_trait]
 impl Module for PortScanner {
-    async fn parse_args(&mut self, args: &[String]) {
-        let _args: PSArgs = PSArgs::parse_from(
+    async fn init(&mut self, args: &[String]) {
+        let p_args: PSArgs = PSArgs::parse_from(
             args.iter()
         );
 
-        self.target = _args.target;
-        self.max_workers = _args.max_workers;
+        self.target = p_args.target;
+        self.max_workers = p_args.max_workers;
 
-        if let Some(output) = _args.output {
+        if let Some(output) = p_args.output {
             match OpenOptions::new().append(true).create(true).open(output).await {
                 Ok(f) => {
                     self.output = Some(f);
@@ -71,10 +70,6 @@ impl Module for PortScanner {
                 }
             }
         } 
-    }
-
-    fn name(&self) -> &'static str {
-        "pscan"
     }
 
     async fn run(&mut self) -> Result<(), String> {

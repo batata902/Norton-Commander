@@ -88,7 +88,9 @@ Contributions are welcome.
 
 Please document your module's arguments and behavior so others can use it safely.
 
+
 ## License
 
-Add your license here (for example, MIT) and include a `LICENSE` file in the repository.
-
+This project is licensed under the GNU General Public License (GPL).
+You are free to use, study, modify, and redistribute this software under the terms and conditions of the GPL.
+For more information, see the "LICENSE" (LICENSE) file included in this repository.

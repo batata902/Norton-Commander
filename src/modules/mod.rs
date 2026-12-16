@@ -6,7 +6,6 @@ Module Structure:
 */
 
 pub mod traits;
-
 // Module example
 pub mod example;
 
@@ -14,3 +13,4 @@ pub mod example;
 pub mod pscanner;
 pub mod macros;
 pub mod httpfuzzer;
+pub mod mapx;

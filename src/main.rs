@@ -7,7 +7,6 @@ pub mod modules;
 pub mod tampers;
 pub mod utils;
 
-
 fn load_module(module: &str) -> Result<Box<dyn Module>, ()> {
     for reg_module in inventory::iter::<ModuleRegistry> {
         if reg_module.name == module {
@@ -20,7 +19,6 @@ fn load_module(module: &str) -> Result<Box<dyn Module>, ()> {
 fn help() {
     println!("Usage: ncomm <module> [args]")
 }
-
 
 #[tokio::main]
 async fn main() {

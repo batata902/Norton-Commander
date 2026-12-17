@@ -1,49 +1,49 @@
-use reqwest::header::{HeaderMap, HeaderName, HeaderValue};
+use std::collections::HashMap;
 
-pub struct Config {
-
+pub struct Headers {
+    headers: HashMap<String, String>
 }
 
-pub struct HTTPRequest {
-    pub url: &'static str,
-    pub method: &'static str,
-    pub headers: HeaderMap,
-    pub body: &'static str,
-}
-
-async fn parse_header(k: &str, v: &str) -> Result<(HeaderName, HeaderValue), Box<dyn std::error::Error>> {
-    let name: HeaderName = HeaderName::from_bytes(k.trim().as_bytes())?;
-
-    let value: HeaderValue = HeaderValue::from_bytes(v.trim().as_bytes())?;
-
-    Ok((name, value))
-}
-
-async fn parse_headers(headers: &Vec<String>) -> HeaderMap {
-    let mut _headers: HeaderMap = HeaderMap::new();
-
-    for header in headers {
-        if let Some((k, v)) = header.split_once(":") {
-
-            match parse_header(k, v).await {
-                Ok((name, value)) => {
-                    _headers.append(name, value);
-                },
-                Err(_) => continue
-            }
-        }
+impl Headers {
+    pub fn new() -> Self {
+        Self { headers: HashMap::new() }
     }
-    _headers
+
+    pub fn from(&mut self, headers: Vec<(&str, &str)>) -> &mut Self {
+        for (k, v) in headers {
+            let key: String = String::from(k);
+            let value: String = String::from(v);
+
+            self.headers.insert(key, value);
+        }
+
+        self
+    }
 }
 
-impl HTTPRequest {
-    pub async fn new(url: &'static str, method: &'static str, headers: &'static Vec<String>, body: &'static str) -> Self {
-        let _headers: HeaderMap = parse_headers(headers).await;
-        Self { 
-            url, 
-            method, 
-            headers: _headers, 
-            body 
+impl std::fmt::Display for Headers {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let mut headers: String = String::new();
+
+        for (k, v) in self.headers.iter() {
+            let part: String = format!("{}: {}\r\n", k, v);
+            headers.push_str(&part);
         }
+        headers.push_str("\r\n");
+
+        write!(f, "{}", headers)
     }
+}
+
+
+pub fn parse_raw_headers(headers: &[String]) -> Headers {
+    let mut h: Headers = Headers::new();
+
+    let parsed_h: Vec<(&str, &str)> = headers.iter().filter_map(|element| {
+        element.split_once(":").map(|(k ,v)| (k.trim(), v.trim()))
+    }).collect();
+
+    h.from(parsed_h);
+
+    h
 }
